@@ -30,36 +30,11 @@
 
 <img src="docs/search.png" width="820" alt="Search view" />
 
-<br /><br />
-
-<table>
-  <tr>
-    <td align="center"><img src="docs/visualizer.png" width="265" alt="Visualizer" /></td>
-    <td align="center"><img src="docs/lyrics.png" width="265" alt="Synced lyrics" /></td>
-    <td align="center"><img src="docs/playlists.png" width="265" alt="Playlists" /></td>
-  </tr>
-  <tr>
-    <td align="center"><sub>Visualizer</sub></td>
-    <td align="center"><sub>Synced lyrics</sub></td>
-    <td align="center"><sub>Playlists</sub></td>
-  </tr>
-</table>
-
-<p>
-  <a href="#setup">Setup</a> ·
-  <a href="#playback-setup">Playback Setup</a> ·
-  <a href="#keys">Keys</a> ·
-  <a href="#license">License</a> ·
-  <a href="https://monochrome.st">monochrome.st</a>
-</p>
-
 </div>
 
 ---
 
 ## Setup
-
-The setup script checks what's already installed, installs only what's missing (`mpv`, `ffmpeg`, `go`), and saves progress as it goes — so if it stops or you run it twice, it picks up right where it left off.
 
 **Windows (PowerShell)**
 ```powershell
