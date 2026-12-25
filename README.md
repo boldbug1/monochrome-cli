@@ -113,10 +113,10 @@ it syncs in the background from there. no devtools, no pasting tokens.
 
 ---
 
-<div align="center">
+## license
 
-built on top of <a href="https://monochrome.st">monochrome.st</a> — consider donating to them if you use this.
+MIT
 
-<sub>MIT license</sub>
+---
 
-</div>
+> built on top of [monochrome.st](https://monochrome.st) — consider donating to them if you use this.
