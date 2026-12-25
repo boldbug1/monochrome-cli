@@ -1,0 +1,12 @@
+# Compiled binaries (root only — do not ignore cmd/monochrome/)
+/monochrome.exe
+/monochrome.exe~
+/monochrome
+/*.exe
+/*.exe~
+
+# Backup / scratch files
+*-backup.mp4
+prompt
+.DS_Store
+Thumbs.db

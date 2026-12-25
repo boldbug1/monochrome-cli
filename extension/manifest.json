@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "monochrome-cli Session Bridge",
+  "version": "0.1.0",
+  "description": "Syncs your active monochrome.st playback session to your local monochrome-cli app automatically.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "https://monochrome.st/*",
+    "http://127.0.0.1:47832/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://monochrome.st/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "monochrome-cli Bridge",
+    "default_popup": "popup/popup.html"
+  }
+}
