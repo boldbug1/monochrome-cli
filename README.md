@@ -6,14 +6,14 @@
 
 <h1>monochrome-cli</h1>
 
-<p>music in your terminal. lossless, no ads, no browser.</p>
+<p>Music in your terminal. Lossless, no ads, no browser.</p>
 
 <p>
-  <a href="https://go.dev"><img src="https://img.shields.io/badge/go-1.26+-f4f4f2?style=flat-square&labelColor=18181b&color=0b0c0e" alt="Go" /></a>
-  <img src="https://img.shields.io/badge/platform-win%20%7C%20mac%20%7C%20linux-f4f4f2?style=flat-square&labelColor=18181b&color=0b0c0e" alt="Platform" />
+  <a href="https://go.dev"><img src="https://img.shields.io/badge/go-1.26+-0b0c0e?style=flat-square&labelColor=18181b" alt="Go" /></a>
+  <img src="https://img.shields.io/badge/platform-win%20%7C%20mac%20%7C%20linux-0b0c0e?style=flat-square&labelColor=18181b" alt="Platform" />
   <a href="https://github.com/boldbug1/monochrome-cli/stargazers"><img src="https://img.shields.io/github/stars/boldbug1/monochrome-cli?style=flat-square&labelColor=18181b&color=0b0c0e" alt="Stars" /></a>
-  <img src="https://img.shields.io/badge/license-MIT-f4f4f2?style=flat-square&labelColor=18181b&color=0b0c0e" alt="MIT License" />
-  <a href="https://monochrome.st"><img src="https://img.shields.io/badge/powered%20by-monochrome.st-f4f4f2?style=flat-square&labelColor=18181b&color=0b0c0e" alt="monochrome.st" /></a>
+  <img src="https://img.shields.io/badge/license-MIT-0b0c0e?style=flat-square&labelColor=18181b" alt="MIT License" />
+  <a href="https://monochrome.st"><img src="https://img.shields.io/badge/powered%20by-monochrome.st-0b0c0e?style=flat-square&labelColor=18181b" alt="monochrome.st" /></a>
 </p>
 
 <p>
@@ -28,27 +28,28 @@
 
 <br />
 
-<img src="docs/search.png" width="820" alt="search view" />
+<img src="docs/search.png" width="820" alt="Search view" />
 
 <br /><br />
 
 <table>
   <tr>
-    <td align="center"><img src="docs/visualizer.png" width="265" alt="visualizer" /></td>
-    <td align="center"><img src="docs/lyrics.png" width="265" alt="synced lyrics" /></td>
-    <td align="center"><img src="docs/playlists.png" width="265" alt="playlists" /></td>
+    <td align="center"><img src="docs/visualizer.png" width="265" alt="Visualizer" /></td>
+    <td align="center"><img src="docs/lyrics.png" width="265" alt="Synced lyrics" /></td>
+    <td align="center"><img src="docs/playlists.png" width="265" alt="Playlists" /></td>
   </tr>
   <tr>
-    <td align="center"><sub>visualizer</sub></td>
-    <td align="center"><sub>synced lyrics</sub></td>
-    <td align="center"><sub>playlists</sub></td>
+    <td align="center"><sub>Visualizer</sub></td>
+    <td align="center"><sub>Synced lyrics</sub></td>
+    <td align="center"><sub>Playlists</sub></td>
   </tr>
 </table>
 
 <p>
-  <a href="#install">install</a> ·
-  <a href="#playback-setup">playback setup</a> ·
-  <a href="#keys">keys</a> ·
+  <a href="#setup">Setup</a> ·
+  <a href="#playback-setup">Playback Setup</a> ·
+  <a href="#keys">Keys</a> ·
+  <a href="#license">License</a> ·
   <a href="https://monochrome.st">monochrome.st</a>
 </p>
 
@@ -56,67 +57,80 @@
 
 ---
 
-## install
+## Setup
 
-needs [`mpv`](https://mpv.io), [`ffmpeg`](https://ffmpeg.org), and [`go`](https://go.dev).
+The setup script checks what's already installed, installs only what's missing (`mpv`, `ffmpeg`, `go`), and saves progress as it goes — so if it stops or you run it twice, it picks up right where it left off.
 
-**windows**
+**Windows (PowerShell)**
 ```powershell
-winget install mpv.net Gyan.FFmpeg GoLang.Go
+git clone https://github.com/boldbug1/monochrome-cli.git
+cd monochrome-cli
+.\setup.ps1
 ```
 
-**macos**
-```bash
-brew install mpv ffmpeg go
-```
-
-**linux**
-```bash
-sudo apt install mpv ffmpeg golang-go
-```
-
-then build and run:
+**macOS / Linux**
 ```bash
 git clone https://github.com/boldbug1/monochrome-cli.git
 cd monochrome-cli
-go build -o monochrome ./cmd/monochrome
-./monochrome   # windows: .\monochrome.exe
+chmod +x setup.sh && ./setup.sh
 ```
 
-## playback setup
+> To force a fresh rebuild, pass `-Reset` (Windows) or `--reset` (macOS/Linux).
 
-searching works right away. to play songs, connect once with the small browser helper in `extension/`:
+<details>
+<summary>Manual setup</summary>
 
-1. open `edge://extensions` or `chrome://extensions`
-2. turn on **developer mode**, hit **load unpacked**, pick `extension/`
-3. press `6` then `o` in the app to open `monochrome.st`, and play any track once
+```powershell
+# Windows
+winget install mpv.net Gyan.FFmpeg GoLang.Go
 
-it syncs in the background from there. no devtools, no pasting tokens.
+# macOS
+brew install mpv ffmpeg go
 
-## keys
+# Linux (Ubuntu/Debian)
+sudo apt install mpv ffmpeg golang-go
 
-| key | what it does |
+# Build and run
+go build -o monochrome ./cmd/monochrome
+./monochrome   # Windows: .\monochrome.exe
+```
+
+</details>
+
+## Playback Setup
+
+Searching works right away. To play audio, connect once with the small browser helper in `extension/`:
+
+1. Open `edge://extensions` or `chrome://extensions`
+2. Enable **Developer mode**, click **Load unpacked**, and select `extension/`
+3. Press `6` then `o` inside the app to open `monochrome.st`, and play any track once
+
+It syncs automatically in the background from there — no DevTools, no copying tokens.
+
+## Keys
+
+| Key | Action |
 | --- | --- |
-| `/` | search tracks, albums, artists |
-| `1`–`6` / `tab` | switch views |
-| `j` `k` / `↑` `↓` | move |
-| `enter` | play / open |
-| `space` | pause / resume |
-| `n` / `p` | next / previous |
-| `h` `l` / `←` `→` | seek 5s |
-| `-` / `+` / `m` | volume / mute |
-| `s` / `r` | shuffle / repeat |
-| `v` | visualizer mode (`bars` / `mirror` / `oscilloscope`) |
-| `,` / `.` / `0` | nudge lyrics timing / reset |
-| `a` / `e` / `d` | add to playlist / queue / download |
-| `?` / `Q` | help / quit |
+| `/` | Search tracks, albums, artists |
+| `1`–`6` / `Tab` | Switch views |
+| `j` `k` / `↑` `↓` | Move cursor |
+| `Enter` | Play / open |
+| `Space` | Pause / resume |
+| `n` / `p` | Next / previous |
+| `h` `l` / `←` `→` | Seek 5s |
+| `-` / `+` / `m` | Volume / mute |
+| `s` / `r` | Shuffle / repeat |
+| `v` | Visualizer mode (`bars` / `mirror` / `oscilloscope`) |
+| `,` / `.` / `0` | Nudge lyrics timing / reset |
+| `a` / `e` / `d` | Add to playlist / queue / download |
+| `?` / `Q` | Help / quit |
 
 ---
 
-## license
+## License
 
 MIT
 
 ---
 
-> built on top of [monochrome.st](https://monochrome.st) — consider donating to them if you use this.
+> Built on top of [monochrome.st](https://monochrome.st) — consider donating to them if you use this.

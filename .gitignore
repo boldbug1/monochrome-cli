@@ -2,8 +2,13 @@
 /monochrome.exe
 /monochrome.exe~
 /monochrome
+/monochrome.tmp
+/monochrome.tmp.exe
 /*.exe
 /*.exe~
+
+# Resumable setup state
+.setup-state
 
 # Backup / scratch files
 *-backup.mp4
