@@ -1,105 +1,122 @@
-# monochrome-cli
+<div align="center">
 
-Music in your terminal. **No ads. No limits. Lossless quality.**
+<br />
 
-Search any song, save local playlists, follow synced lyrics, download tracks for offline listening, and watch a live audio visualizer — all from one clean window.
+<img src="docs/logo.svg" width="108" height="108" alt="monochrome-cli logo" />
 
-![Search songs in monochrome-cli](docs/search.png)
+<h1>monochrome-cli</h1>
 
-> Built on top of **[monochrome.st](https://monochrome.st)**. If you enjoy this app, please consider donating to support the original project.
+<p>music in your terminal. lossless, no ads, no browser.</p>
+
+<p>
+  <a href="https://go.dev"><img src="https://img.shields.io/badge/go-1.26+-f4f4f2?style=flat-square&labelColor=18181b&color=0b0c0e" alt="Go" /></a>
+  <img src="https://img.shields.io/badge/platform-win%20%7C%20mac%20%7C%20linux-f4f4f2?style=flat-square&labelColor=18181b&color=0b0c0e" alt="Platform" />
+  <a href="https://github.com/boldbug1/monochrome-cli/stargazers"><img src="https://img.shields.io/github/stars/boldbug1/monochrome-cli?style=flat-square&labelColor=18181b&color=0b0c0e" alt="Stars" /></a>
+  <img src="https://img.shields.io/badge/license-MIT-f4f4f2?style=flat-square&labelColor=18181b&color=0b0c0e" alt="MIT License" />
+  <a href="https://monochrome.st"><img src="https://img.shields.io/badge/powered%20by-monochrome.st-f4f4f2?style=flat-square&labelColor=18181b&color=0b0c0e" alt="monochrome.st" /></a>
+</p>
+
+<p>
+  <code>tui</code>
+  <code>flac</code>
+  <code>lossless</code>
+  <code>mpv</code>
+  <code>ffmpeg</code>
+  <code>visualizer</code>
+  <code>lyrics</code>
+</p>
+
+<br />
+
+<img src="docs/search.png" width="820" alt="search view" />
+
+<br /><br />
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/visualizer.png" width="265" alt="visualizer" /></td>
+    <td align="center"><img src="docs/lyrics.png" width="265" alt="synced lyrics" /></td>
+    <td align="center"><img src="docs/playlists.png" width="265" alt="playlists" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>visualizer</sub></td>
+    <td align="center"><sub>synced lyrics</sub></td>
+    <td align="center"><sub>playlists</sub></td>
+  </tr>
+</table>
+
+<p>
+  <a href="#install">install</a> ·
+  <a href="#playback-setup">playback setup</a> ·
+  <a href="#keys">keys</a> ·
+  <a href="https://monochrome.st">monochrome.st</a>
+</p>
+
+</div>
 
 ---
 
-## Screenshots
+## install
 
-| Live Visualizer | Synced Lyrics |
-| :---: | :---: |
-| ![Audio visualizer](docs/visualizer.png) | ![Synced lyrics](docs/lyrics.png) |
+needs [`mpv`](https://mpv.io), [`ffmpeg`](https://ffmpeg.org), and [`go`](https://go.dev).
 
-| Local Playlists |
-| :---: |
-| ![Local playlists](docs/playlists.png) |
-
----
-
-## Quick Setup (3 Minutes)
-
-### 1. Install what it needs
-
-You only need two free tools installed on your computer:
-- **`mpv`** (plays the audio)
-- **`ffmpeg`** (powers the visualizer & downloads)
-- **`Go`** (to build from source)
-
-**Windows (PowerShell):**
+**windows**
 ```powershell
-winget install mpv.net
-winget install Gyan.FFmpeg
-winget install GoLang.Go
+winget install mpv.net Gyan.FFmpeg GoLang.Go
 ```
 
-**macOS:**
+**macos**
 ```bash
 brew install mpv ffmpeg go
 ```
 
-**Linux (Ubuntu/Debian):**
+**linux**
 ```bash
 sudo apt install mpv ffmpeg golang-go
 ```
 
-### 2. Download and run
-
+then build and run:
 ```bash
 git clone https://github.com/boldbug1/monochrome-cli.git
 cd monochrome-cli
 go build -o monochrome ./cmd/monochrome
+./monochrome   # windows: .\monochrome.exe
 ```
 
-- **Windows:** `.\monochrome.exe`
-- **macOS / Linux:** `./monochrome`
+## playback setup
 
-### 3. Connect playback once (no DevTools)
+searching works right away. to play songs, connect once with the small browser helper in `extension/`:
 
-Searching works right away. To play audio from `monochrome.st`, load the included helper extension **once**:
+1. open `edge://extensions` or `chrome://extensions`
+2. turn on **developer mode**, hit **load unpacked**, pick `extension/`
+3. press `6` then `o` in the app to open `monochrome.st`, and play any track once
 
-1. Open **`edge://extensions`** (or **`chrome://extensions`**).
-2. Turn on **Developer mode** and click **Load unpacked**.
-3. Pick the **`extension`** folder inside `monochrome-cli`.
-4. Open **`https://monochrome.st`** (or press **`6` → `o`** inside the app) and play any song once.
+it syncs in the background from there. no devtools, no pasting tokens.
 
-That's it — your playback session syncs automatically in the background, and songs start playing right away.
+## keys
 
----
-
-## Controls
-
-| Key | Action |
+| key | what it does |
 | --- | --- |
-| `/` | Search songs, albums, or artists |
-| `1` – `6` or `Tab` | Switch views (`Search`, `Playlists`, `Queue`, `Viz`, `Lyrics`, `Settings`) |
-| `↑` / `↓` or `j` / `k` | Move up / down |
-| `Enter` | Play or open |
-| `Space` | Play / Pause |
-| `n` / `p` | Next / Previous track |
-| `←` / `→` or `h` / `l` | Seek `-5s` / `+5s` |
-| `-` / `+` | Volume down / up |
-| `m` | Mute / Unmute |
-| `s` / `r` | Shuffle / Repeat |
-| `v` | Switch visualizer (`bars` / `mirror` / `oscilloscope`) |
-| `,` / `.` | Nudge lyrics timing (`-0.5s` / `+0.5s`, `0` to reset) |
-| `a` | Add song to a playlist |
-| `e` / `E` | Add to queue / Play next |
-| `d` | Download song (FLAC / M4A) |
-| `?` | Show all shortcuts |
-| `Q` | Quit |
+| `/` | search tracks, albums, artists |
+| `1`–`6` / `tab` | switch views |
+| `j` `k` / `↑` `↓` | move |
+| `enter` | play / open |
+| `space` | pause / resume |
+| `n` / `p` | next / previous |
+| `h` `l` / `←` `→` | seek 5s |
+| `-` / `+` / `m` | volume / mute |
+| `s` / `r` | shuffle / repeat |
+| `v` | visualizer mode (`bars` / `mirror` / `oscilloscope`) |
+| `,` / `.` / `0` | nudge lyrics timing / reset |
+| `a` / `e` / `d` | add to playlist / queue / download |
+| `?` / `Q` | help / quit |
 
 ---
 
-## Support Monochrome
+<div align="center">
 
-`monochrome-cli` is free and open-source, powered by **[monochrome.st](https://monochrome.st)**. Please consider donating to them to help keep the service alive.
+built on top of <a href="https://monochrome.st">monochrome.st</a> — consider donating to them if you use this.
 
-## License
+<sub>MIT license</sub>
 
-MIT — contributions and issues are welcome.
+</div>
